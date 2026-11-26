@@ -8,6 +8,12 @@ from app.views.esquema_cliente import (
     EsquemaClienteActualizar,
     EsquemaClienteRespuesta
 )
+from app.views.esquema_pedido import (
+    EsquemaItemPedidoCrear,
+    EsquemaPedidoCrear,
+    EsquemaDetallePedidoRespuesta,
+    EsquemaPedidoRespuesta
+)
 
 __all__ = [
     "EsquemaProductoCrear",
@@ -15,5 +21,9 @@ __all__ = [
     "EsquemaProductoRespuesta",
     "EsquemaClienteCrear",
     "EsquemaClienteActualizar",
-    "EsquemaClienteRespuesta"
+    "EsquemaClienteRespuesta",
+    "EsquemaItemPedidoCrear",
+    "EsquemaPedidoCrear",
+    "EsquemaDetallePedidoRespuesta",
+    "EsquemaPedidoRespuesta"
 ]
