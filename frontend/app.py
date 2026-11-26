@@ -12,6 +12,7 @@ from frontend.components.sidebar import Sidebar
 from frontend.views.vista_base import VistaBase
 from frontend.views.vista_productos import VistaProductos
 from frontend.views.vista_clientes import VistaClientes
+from frontend.views.vista_nuevo_pedido import VistaNuevoPedido
 
 
 class MainWindow(ctk.CTk):
@@ -47,27 +48,24 @@ class MainWindow(ctk.CTk):
         self.vistas = {}
         self._inicializar_vistas()
 
-        # Mostrar pantalla inicial por defecto
-        self.mostrar_vista("productos")
+        # Mostrar pantalla inicial por defecto: Nuevo Pedido (centro del desafío)
+        self.mostrar_vista("nuevo_pedido")
 
     def _inicializar_vistas(self):
-        # Vistas completas de la etapa 8
+        # Vistas completas de las etapas 8 y 9
+        self.vistas["nuevo_pedido"] = VistaNuevoPedido(self.contenedor_vistas, self)
         self.vistas["productos"] = VistaProductos(self.contenedor_vistas, self)
         self.vistas["clientes"] = VistaClientes(self.contenedor_vistas, self)
 
-        # Vistas placeholder para las etapas 9 y 10
-        for nombre, titulo in [
-            ("nuevo_pedido", "Creacion de Nuevo Pedido (Requisitos A y B)"),
-            ("historial", "Historial de Pedidos Realizados")
-        ]:
-            frame = VistaBase(self.contenedor_vistas, self)
-            lbl = ctk.CTkLabel(
-                frame,
-                text=titulo,
-                font=ctk.CTkFont(size=20, weight="bold")
-            )
-            lbl.pack(padx=20, pady=30)
-            self.vistas[nombre] = frame
+        # Vista placeholder para la etapa 10 (Historial)
+        frame = VistaBase(self.contenedor_vistas, self)
+        lbl = ctk.CTkLabel(
+            frame,
+            text="Historial de Pedidos Realizados",
+            font=ctk.CTkFont(size=20, weight="bold")
+        )
+        lbl.pack(padx=20, pady=30)
+        self.vistas["historial"] = frame
 
     def mostrar_vista(self, nombre: str):
         # Desmonta todas las vistas con pack_forget y empaqueta la elegida
