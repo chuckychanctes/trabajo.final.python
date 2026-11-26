@@ -10,6 +10,8 @@ from frontend.config import (
 )
 from frontend.components.sidebar import Sidebar
 from frontend.views.vista_base import VistaBase
+from frontend.views.vista_productos import VistaProductos
+from frontend.views.vista_clientes import VistaClientes
 
 
 class MainWindow(ctk.CTk):
@@ -43,26 +45,25 @@ class MainWindow(ctk.CTk):
 
         # Diccionario de vistas montadas
         self.vistas = {}
-        self._inicializar_vistas_base()
+        self._inicializar_vistas()
 
         # Mostrar pantalla inicial por defecto
-        self.mostrar_vista("nuevo_pedido")
+        self.mostrar_vista("productos")
 
-    def _inicializar_vistas_base(self):
-        # Inicializa pantallas placeholder hasta que se completen en las etapas 8, 9 y 10
-        nombres = ["nuevo_pedido", "productos", "clientes", "historial"]
-        titulos = {
-            "nuevo_pedido": "Creacion de Nuevo Pedido (Requisitos A y B)",
-            "productos": "Administracion de Catalogo de Productos",
-            "clientes": "Gestion de Clientes",
-            "historial": "Historial de Pedidos Realizados"
-        }
+    def _inicializar_vistas(self):
+        # Vistas completas de la etapa 8
+        self.vistas["productos"] = VistaProductos(self.contenedor_vistas, self)
+        self.vistas["clientes"] = VistaClientes(self.contenedor_vistas, self)
 
-        for nombre in nombres:
+        # Vistas placeholder para las etapas 9 y 10
+        for nombre, titulo in [
+            ("nuevo_pedido", "Creacion de Nuevo Pedido (Requisitos A y B)"),
+            ("historial", "Historial de Pedidos Realizados")
+        ]:
             frame = VistaBase(self.contenedor_vistas, self)
             lbl = ctk.CTkLabel(
                 frame,
-                text=titulos.get(nombre, nombre),
+                text=titulo,
                 font=ctk.CTkFont(size=20, weight="bold")
             )
             lbl.pack(padx=20, pady=30)
