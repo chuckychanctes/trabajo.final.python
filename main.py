@@ -4,6 +4,7 @@ import uvicorn
 
 from app.database import crear_tablas, cargar_datos_iniciales
 from app.routes.rutas_producto import enrutador as rutas_producto
+from app.routes.rutas_cliente import enrutador as rutas_cliente
 
 
 @asynccontextmanager
@@ -21,8 +22,9 @@ aplicacion = FastAPI(
     lifespan=vida_util
 )
 
-# Registro de enrutadores
+# Registro de enrutadores con alias
 aplicacion.include_router(rutas_producto)
+aplicacion.include_router(rutas_cliente)
 
 
 if __name__ == "__main__":
