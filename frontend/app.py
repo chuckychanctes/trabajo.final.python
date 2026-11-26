@@ -9,10 +9,10 @@ from frontend.config import (
     TEMA_COLOR
 )
 from frontend.components.sidebar import Sidebar
-from frontend.views.vista_base import VistaBase
 from frontend.views.vista_productos import VistaProductos
 from frontend.views.vista_clientes import VistaClientes
 from frontend.views.vista_nuevo_pedido import VistaNuevoPedido
+from frontend.views.vista_historial import VistaHistorial
 
 
 class MainWindow(ctk.CTk):
@@ -52,20 +52,11 @@ class MainWindow(ctk.CTk):
         self.mostrar_vista("nuevo_pedido")
 
     def _inicializar_vistas(self):
-        # Vistas completas de las etapas 8 y 9
+        # Todas las vistas de la aplicacion implementadas
         self.vistas["nuevo_pedido"] = VistaNuevoPedido(self.contenedor_vistas, self)
         self.vistas["productos"] = VistaProductos(self.contenedor_vistas, self)
         self.vistas["clientes"] = VistaClientes(self.contenedor_vistas, self)
-
-        # Vista placeholder para la etapa 10 (Historial)
-        frame = VistaBase(self.contenedor_vistas, self)
-        lbl = ctk.CTkLabel(
-            frame,
-            text="Historial de Pedidos Realizados",
-            font=ctk.CTkFont(size=20, weight="bold")
-        )
-        lbl.pack(padx=20, pady=30)
-        self.vistas["historial"] = frame
+        self.vistas["historial"] = VistaHistorial(self.contenedor_vistas, self)
 
     def mostrar_vista(self, nombre: str):
         # Desmonta todas las vistas con pack_forget y empaqueta la elegida
@@ -76,4 +67,5 @@ class MainWindow(ctk.CTk):
         if vista_elegida:
             self.sidebar.marcar_activo(nombre)
             vista_elegida.pack(fill="both", expand=True)
+            # Sincronizacion reactiva: refresh() actualiza los datos desde la API
             vista_elegida.refresh()
