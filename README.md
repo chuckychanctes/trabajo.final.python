@@ -119,12 +119,20 @@ El sistema requiere iniciar el backend (API REST) y luego la interfaz gráfica (
 ```bash
 python main.py
 ```
+o
+```bash
+py main.py
+```
 *Servidor corriendo en:* `http://127.0.0.1:8000`  
 *Documentación interactiva Swagger:* [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
 
 ### Terminal 2: Frontend (CustomTkinter)
 ```bash
 python run_gui.py
+```
+o
+```bash
+py run_gui.py
 ```
 
 ---
