@@ -2,7 +2,7 @@
 
 Sistema integral para la gestión mayorista de pedidos, clientes y catálogo de productos con arquitectura en capas (MVC en el backend y diseño modular en el frontend de escritorio).
 
-Proyecto desarrollado para el curso **Python Intermedio - Tecno3F** (Entrega: 04/12/2026).
+Proyecto desarrollado para el curso **Python Intermedio - Tecno3F**.
 
 ---
 
