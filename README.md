@@ -36,7 +36,6 @@ proyecto_tp/
 ├── requirements.txt
 ├── main.py                       # Servidor Uvicorn y FastAPI lifespan
 ├── run_gui.py                    # Lanzador de la interfaz de escritorio CustomTkinter
-├── lanzador.py                   # (Opcional) Lanzador unificado para PyInstaller
 ├── app/                          # Backend (Arquitectura MVC)
 │   ├── database.py               # Conexión, PRAGMA foreign_keys, row_factory y tablas
 │   ├── excepciones.py            # Jerarquía de excepciones de negocio
