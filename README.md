@@ -88,7 +88,7 @@ proyecto_tp/
 
 1. **Clonar el repositorio:**
    ```bash
-   git clone <URL_DEL_REPOSITORIO>
+   git clone https://github.com/chuckychanctes/trabajo.final.python.git
    cd final
    ```
 
